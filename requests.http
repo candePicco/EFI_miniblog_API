@@ -1,0 +1,33 @@
+### Registro
+POST http://localhost:5000/api/register
+Content-Type: application/json
+
+{
+  "username": "cande",
+  "email": "cande@example.com",
+  "password": "123456"
+}
+
+### Login
+POST http://localhost:5000/api/login
+Content-Type: application/json
+
+{
+  "email": "cande@example.com",
+  "password": "123456"
+}
+
+### Listar posts (público)
+GET http://localhost:5000/api/posts
+
+### Crear post (requiere token)
+# Reemplazá <TOKEN> por el access_token obtenido en /api/login
+POST http://localhost:5000/api/posts
+Content-Type: application/json
+Authorization: Bearer <TOKEN>
+
+{
+  "title": "Mi primer post",
+  "content": "Contenido del post",
+  "category_ids": []
+}
