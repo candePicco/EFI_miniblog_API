@@ -5,6 +5,7 @@ from flask_migrate import Migrate
 from flask_jwt_extended import JWTManager
 from flask_marshmallow import Marshmallow
 from models import db
+from flask_cors import CORS 
 
 # Importar Blueprints
 from views.auth_views import auth_bp
@@ -13,7 +14,6 @@ from views.comment_views import comment_bp
 from views.category_views import category_bp
 from views.user_views import user_bp
 from views.stats_views import stats_bp
-
 
 def create_app():
     app = Flask(__name__)
@@ -26,7 +26,7 @@ def create_app():
     app.config["SECRET_KEY"] = os.getenv("SECRET_KEY", "clave_super_secreta")
     app.config["JWT_SECRET_KEY"] = os.getenv("JWT_SECRET_KEY", "jwt_super_secreto")
     app.config["JWT_ACCESS_TOKEN_EXPIRES"] = timedelta(hours=24)
-
+    CORS(app, resources={r"/api/*": {"origins": "*"}})
     # ==============
     # 🔌 EXTENSIONES
     # ==============
@@ -35,9 +35,9 @@ def create_app():
     JWTManager(app)
     Marshmallow(app)
 
-    # ================================
+    # =====================
     # 📦 BLUEPRINTS (vistas modulares)
-    # ================================
+    # =====================
     app.register_blueprint(auth_bp, url_prefix="/api")
     app.register_blueprint(post_bp, url_prefix="/api")
     app.register_blueprint(comment_bp, url_prefix="/api")

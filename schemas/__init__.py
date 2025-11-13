@@ -54,6 +54,12 @@ class PostSchema(ma.SQLAlchemySchema):
     is_published = ma.auto_field()
     user_id = ma.auto_field()
     categories = ma.Nested(CategorySchema, many=True)
+    
+
+    # 👇 Agrega correctamente los datos del autor
+    author = ma.Nested(UserSchema, only=("id", "username", "email"), attribute="author")
+
+
 
 class CommentSchema(ma.SQLAlchemySchema):
     class Meta:

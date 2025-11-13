@@ -47,5 +47,11 @@ def login():
         "email": user.email,
         "role": user.role,
     }
-    access_token = create_access_token(identity=str(user.id), additional_claims=additional_claims)
+
+    # 👉 IMPORTANTE: identity debe ser el ID en entero
+    access_token = create_access_token(
+        identity=str(user.id),
+        additional_claims={"role": user.role}
+    )
+
     return jsonify({"access_token": access_token}), 200

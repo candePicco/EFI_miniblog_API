@@ -68,7 +68,7 @@ class PostDetailAPI(MethodView):
             return jsonify({"error": "Post no encontrado"}), 404
 
         claims = get_jwt()
-        user_id = get_jwt_identity()
+        user_id =int(get_jwt_identity())
         role = claims.get("role")
 
         if post.user_id != user_id and role != "admin":
