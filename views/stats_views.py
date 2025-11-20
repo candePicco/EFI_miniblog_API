@@ -37,7 +37,5 @@ class StatsAPI(MethodView):
         return jsonify(data), 200
 
 
-# Registrar vista
 stats_view = StatsAPI.as_view("stats_api")
 stats_bp.add_url_rule("/", view_func=stats_view, methods=["GET"])
-

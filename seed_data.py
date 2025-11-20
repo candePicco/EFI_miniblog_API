@@ -7,14 +7,12 @@ from models.category import Category
 from passlib.hash import bcrypt
 from datetime import datetime
 
-app = create_app()  # 👈 esto evita el import circular
+app = create_app()  
 
 with app.app_context():
     print("🔍 Verificando datos existentes...")
 
-    # =============================
-    # 👥 Usuarios + Credenciales
-    # =============================
+   
     if User.query.count() == 0:
         print("📦 Insertando usuarios iniciales...")
         admin = User(username="Abril", email="abril@gmail.com",
@@ -25,7 +23,7 @@ with app.app_context():
                     role="user", is_active=True, created_at=datetime.utcnow())
 
         db.session.add_all([admin, mod, user])
-        db.session.flush()  # obtener IDs
+        db.session.flush()  
 
         creds = [
             UserCredentials(user_id=admin.id, password_hash=bcrypt.hash("abril123")),
@@ -38,9 +36,6 @@ with app.app_context():
     else:
         print("🟢 Usuarios ya existentes, no se modifican.")
 
-    # =============================
-    # 🏷 Categorías
-    # =============================
     if Category.query.count() == 0:
         print("📦 Insertando categorías...")
         categories = [
@@ -54,9 +49,7 @@ with app.app_context():
     else:
         print("🟢 Categorías ya existentes, no se modifican.")
 
-    # =============================
-    # 📝 Posts
-    # =============================
+
     if Post.query.count() == 0:
         print("📦 Insertando posts de ejemplo...")
         admin = User.query.filter_by(email="abril@gmail.com").first()
@@ -75,9 +68,8 @@ with app.app_context():
     else:
         print("🟢 Posts ya existentes, no se modifican.")
 
-    # =============================
-    # 💬 Comentarios
-    # =============================
+
+
     if Comment.query.count() == 0:
         print("📦 Insertando comentarios...")
         user = User.query.filter_by(email="candepicco@hotmail.com").first()

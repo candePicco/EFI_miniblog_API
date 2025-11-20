@@ -3,6 +3,9 @@ from models import User, Post, Comment, Category
 
 ma = Marshmallow()
 
+# ======================
+#   USER SCHEMA
+# ======================
 class UserSchema(ma.SQLAlchemySchema):
     class Meta:
         model = User
@@ -16,6 +19,10 @@ class UserSchema(ma.SQLAlchemySchema):
     is_active = ma.auto_field()
     created_at = ma.auto_field()
 
+
+# ======================
+#   AUTH SCHEMAS
+# ======================
 class RegisterSchema(ma.Schema):
     class Meta:
         ordered = True
@@ -24,6 +31,7 @@ class RegisterSchema(ma.Schema):
     email = ma.Email(required=True)
     password = ma.String(required=True, load_only=True)
 
+
 class LoginSchema(ma.Schema):
     class Meta:
         ordered = True
@@ -31,6 +39,10 @@ class LoginSchema(ma.Schema):
     email = ma.Email(required=True)
     password = ma.String(required=True, load_only=True)
 
+
+# ======================
+#   CATEGORY SCHEMA
+# ======================
 class CategorySchema(ma.SQLAlchemySchema):
     class Meta:
         model = Category
@@ -40,6 +52,10 @@ class CategorySchema(ma.SQLAlchemySchema):
     id = ma.auto_field()
     name = ma.auto_field()
 
+
+# ======================
+#   POST SCHEMA
+# ======================
 class PostSchema(ma.SQLAlchemySchema):
     class Meta:
         model = Post
@@ -53,14 +69,16 @@ class PostSchema(ma.SQLAlchemySchema):
     updated_at = ma.auto_field()
     is_published = ma.auto_field()
     user_id = ma.auto_field()
-    categories = ma.Nested(CategorySchema, many=True)
-    
 
-    # 👇 Agrega correctamente los datos del autor
+    categories = ma.Nested(CategorySchema, many=True)
+
+    # Autor del post
     author = ma.Nested(UserSchema, only=("id", "username", "email"), attribute="author")
 
 
-
+# ======================
+#   COMMENT SCHEMA (🔥 FIX IMPORTANTE)
+# ======================
 class CommentSchema(ma.SQLAlchemySchema):
     class Meta:
         model = Comment
@@ -71,5 +89,10 @@ class CommentSchema(ma.SQLAlchemySchema):
     text = ma.auto_field()
     created_at = ma.auto_field()
     is_visible = ma.auto_field()
+
+    # 🔥 DATOS QUE NECESITA EL FRONTEND
     user_id = ma.auto_field()
     post_id = ma.auto_field()
+
+    # 🔥 Enviamos también el autor (para mostrar username)
+    author = ma.Nested(UserSchema, only=("id", "username"), attribute="author")
